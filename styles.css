@@ -1,98 +1,98 @@
 /* Font Faces */
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-Regular.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-Light.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-Light.woff2') format('woff2');
     font-weight: 300;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-Medium.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-Medium.woff2') format('woff2');
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-SemiBold.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-Bold.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-ExtraBold.woff2') format('woff2');
     font-weight: 800;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat';
-    src: url('assets/fonts/Montserrat-Black.ttf') format('truetype');
+    src: url('assets/fonts/Montserrat-Black.woff2') format('woff2');
     font-weight: 900;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Regular.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Light.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Light.woff2') format('woff2');
     font-weight: 300;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Medium.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Medium.woff2') format('woff2');
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-SemiBold.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Bold.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-ExtraBold.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-ExtraBold.woff2') format('woff2');
     font-weight: 800;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Montserrat Arabic';
-    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Black.ttf') format('truetype');
+    src: url('assets/fonts/ArbFONTS-Montserrat-Arabic-Black.woff2') format('woff2');
     font-weight: 900;
     font-style: normal;
 }

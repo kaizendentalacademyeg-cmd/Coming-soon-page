@@ -7,8 +7,11 @@
     var path = window.location.pathname;
     if (path.includes('maintenance.html') || path.includes('admin.html') || path.includes('my-account.html')) return;
 
-    // Hide page instantly to prevent ghosting
-    document.documentElement.style.visibility = 'hidden';
+    // Only hide the page while checking if the last check found maintenance ON.
+    // Normal visitors see the page at once instead of waiting for Supabase.
+    var MAINT_FLAG = 'kda_maint';
+    function setFlag(on) { try { on ? localStorage.setItem(MAINT_FLAG, '1') : localStorage.removeItem(MAINT_FLAG); } catch (e) {} }
+    try { if (localStorage.getItem(MAINT_FLAG) === '1') document.documentElement.style.visibility = 'hidden'; } catch (e) {}
 
     var SB_URL = 'https://cwkohmqprgcfyzcjcqsn.supabase.co';
     var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3a29obXFwcmdjZnl6Y2pjcXNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzODM5NzEsImV4cCI6MjA5MDk1OTk3MX0.zpiIrHKCEjPy8baKUzY-kh9ALMrqeETcXzdC3lVIIcY';
@@ -50,11 +53,13 @@
                 var val = data[0].value;
                 var str = typeof val === 'string' ? val.replace(/"/g, '') : String(val);
                 if (str === 'true') {
+                    setFlag(true);
                     window.location.replace('maintenance.html');
                     return; // Don't reveal — we're redirecting
                 }
             }
 
+            setFlag(false);
             reveal();
         } catch (e) {
             reveal(); // On error, show the site

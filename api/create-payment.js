@@ -13,7 +13,7 @@
  *   PAYMOB_INTEGRATION_ID - Integration ID for card payments
  *   SUPABASE_URL          - Supabase project URL
  *   SUPABASE_SERVICE_KEY  - Supabase service role key (NOT anon key)
- *   SITE_URL              - e.g. https://www.kaizendentalacademy.org
+ *   SITE_URL              - e.g. https://kaizendental.academy
  */
 
 // ── Security: UUID format validator ──
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
     const INTEGRATION_ID = process.env.PAYMOB_INTEGRATION_ID;
     const SB_URL = process.env.SUPABASE_URL;
     const SB_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
-    const SITE_URL = (process.env.SITE_URL || 'https://www.kaizendentalacademy.org').replace(/\/$/, '');
+    const SITE_URL = (process.env.SITE_URL || 'https://kaizendental.academy').replace(/\/$/, '');
 
     // Validate all required env vars up front
     if (!PAYMOB_SECRET || !PAYMOB_PUBLIC_KEY || !INTEGRATION_ID) {
@@ -144,7 +144,7 @@ export default async function handler(req, res) {
         const profiles = profileRes.ok ? await profileRes.json() : [];
         const profile = profiles?.[0] || {};
         
-        const email = authUser?.email || `student+${userId.slice(0, 8)}@kaizendentalacademy.org`;
+        const email = authUser?.email || `student+${userId.slice(0, 8)}@kaizendental.academy`;
         
         // Clean up name and phone fields to comply with Paymob validation requirements
         const cleanFirstName = (profile.first_name || authUser?.user_metadata?.full_name?.split(' ')[0] || authUser?.user_metadata?.first_name || 'Student').trim() || 'Student';
