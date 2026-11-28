@@ -161,36 +161,37 @@ body {
 .gradient-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(120px);
+    /* No blur filter: blurring a moving 600px layer every frame made phones drop to ~6 fps.
+       A wide soft gradient gives the same glow for free. */
     opacity: 0.15;
     animation: float 20s infinite ease-in-out;
     will-change: transform;
 }
 
 .orb-1 {
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, #c67011 0%, transparent 70%);
-    top: -300px;
-    left: -200px;
+    width: 840px;
+    height: 840px;
+    background: radial-gradient(circle closest-side, #c67011 0%, rgba(198,112,17,0.55) 35%, rgba(198,112,17,0.15) 65%, transparent 100%);
+    top: -420px;
+    left: -320px;
     animation-delay: 0s;
 }
 
 .orb-2 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, #e7af20 0%, transparent 70%);
-    top: 50%;
-    right: -150px;
+    width: 740px;
+    height: 740px;
+    background: radial-gradient(circle closest-side, #e7af20 0%, rgba(231,175,32,0.55) 35%, rgba(231,175,32,0.15) 65%, transparent 100%);
+    top: calc(50% - 120px);
+    right: -270px;
     animation-delay: 5s;
 }
 
 .orb-3 {
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, #c67011 0%, transparent 70%);
-    bottom: -200px;
-    left: 30%;
+    width: 940px;
+    height: 940px;
+    background: radial-gradient(circle closest-side, #c67011 0%, rgba(198,112,17,0.55) 35%, rgba(198,112,17,0.15) 65%, transparent 100%);
+    bottom: -320px;
+    left: calc(30% - 120px);
     animation-delay: 10s;
 }
 
