@@ -34,7 +34,6 @@
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="favicon.png">
     <script src="maintenance-check.js"></script>
-    <script src="preloader.js"></script>
     
     <!-- DNS prefetch for external resources -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -363,8 +362,14 @@
                 <!-- The 1st Mile - free scientific day -->
                 <div class="course-card featured-new">
                     <div class="course-badge" style="background: #D08416;">Free Day</div>
-                    <div class="course-image" style="padding:0;overflow:hidden;">
-                        <img src="assets/images/first-mile/poster.webp" width="1080" height="1350" alt="The 1st Mile - free scientific day" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block;">
+                    <div class="course-image">
+                        <div class="course-image-placeholder">
+                            <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                                <path d="M38 88L46 14M62 88L54 14" stroke="#c77111" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M50 82V72M50 62V52M50 42V34M50 26V20" stroke="#c77111" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="50" cy="14" r="5" fill="#e7af20"/>
+                            </svg>
+                        </div>
                     </div>
                     <div class="course-content">
                         <h3 class="course-title">The 1st Mile</h3>
