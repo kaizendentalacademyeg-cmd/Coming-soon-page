@@ -1,0 +1,8 @@
+# Files kept in the repo but never published on the site
+scripts/
+test/
+docs/
+README.md
+download_cli.ps1
+*.ps1
+*.md

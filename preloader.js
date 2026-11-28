@@ -87,12 +87,15 @@
         '<div id="kzPreSpinner"></div>' +
         '</div>';
 
+    var hidden = false;
     function inject() {
+        if (hidden) return; // page already shown: never add the overlay late
         if (document.body) document.body.insertBefore(el, document.body.firstChild);
         else requestAnimationFrame(inject);
     }
 
     function hide() {
+        hidden = true;
         var pre = document.getElementById('kzPre');
         if (!pre) return;
         pre.classList.add('out');
