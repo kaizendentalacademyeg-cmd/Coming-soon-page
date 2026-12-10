@@ -407,12 +407,10 @@
             $('#settMaps').value = typeof map.google_maps_url === 'string' ? map.google_maps_url : val('google_maps', 'url');
 
             // Payment
-            const pm = map.payment_method;
-            const isPaymob = pm === 'paymob' || (typeof pm === 'object' && pm?.active === 'paymob');
-            if (isPaymob) $('#paymentModeToggle')?.classList.add('active');
-            else $('#paymentModeToggle')?.classList.remove('active');
-            const ipLink = typeof map.instapay_link === 'string' ? map.instapay_link : (typeof map.instapay_link === 'object' ? '' : '');
-            $('#instapayLink').value = ipLink;
+            const { paymentMethod, instapayLink } = resolvePaymentSettings(map);
+            $('#paymentModeToggle').classList.toggle('active', paymentMethod === 'paymob');
+            $('#paymobOffNote').hidden = IS_PAYMOB_READY;
+            $('#instapayLink').value = instapayLink;
         }
     }
 
@@ -461,6 +459,7 @@
 
     // ─── PAYMENT SETTINGS ───
     $('#paymentModeToggle')?.addEventListener('click', function() {
+        if (!IS_PAYMOB_READY) return;
         this.classList.toggle('active');
     });
 

@@ -455,17 +455,15 @@
     // ═══════════════════════════════════════════
     function openEnrollModal(courseId) {
         // Determine payment method
-        const method = siteSettings.payment_method || 'instapay';
-        if (method === 'paymob' || method === '"paymob"') {
+        const { paymentMethod, instapayLink } = resolvePaymentSettings(siteSettings);
+        if (paymentMethod === 'paymob') {
             $('#instapayLayout').style.display = 'none';
             $('#paymobLayout').style.display = '';
         } else {
             $('#instapayLayout').style.display = '';
             $('#paymobLayout').style.display = 'none';
-            // Set InstaPay number
-            let ipLink = siteSettings.instapay_link || '';
-            if (ipLink.startsWith('"') && ipLink.endsWith('"')) ipLink = ipLink.slice(1, -1);
-            $('#instapayNumber').textContent = ipLink || 'Contact admin for payment details';
+            $('#instapayNumber').textContent = instapayLink;
+            $('#instapayNumber').href = instapayLink;
         }
         $('#enrollModal').classList.add('show');
         // Store course ID
@@ -551,7 +549,10 @@
             });
 
             if (!ok) throw new Error('Failed to create enrollment');
-            toast('Enrollment submitted! 🎉 Payment is being verified.', 'success');
+            const isProofLost = proofFile.files.length > 0 && !proofUrl;
+            toast(isProofLost
+                ? 'Enrollment saved, but the screenshot did not upload. Please send it to us on WhatsApp.'
+                : 'Enrollment submitted! 🎉 Payment is being verified.', isProofLost ? 'error' : 'success');
             $('#enrollModal').classList.remove('show');
             loadCourses();
         } catch (e) {

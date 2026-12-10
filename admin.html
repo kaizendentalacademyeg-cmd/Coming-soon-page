@@ -288,6 +288,7 @@
                             <div class="toggle-track" id="paymentModeToggle"></div>
                             <span class="toggle-label">Paymob (Auto)</span>
                         </div>
+                        <p id="paymobOffNote" style="margin-top:0.75rem;font-size:0.85rem;opacity:0.75" hidden>Paymob is not set up yet, so the site takes InstaPay only.</p>
                         <div class="form-group" style="margin-top:1.5rem">
                             <label>InstaPay Link / QR URL</label>
                             <input type="text" class="form-control" id="instapayLink" placeholder="https://ipn.eg/S/...">
@@ -396,6 +397,7 @@
 
     <!-- Admin scripts -->
     <script src="supabase-auth.js"></script>
+    <script src="payment-settings.js"></script>
     <script src="admin-blog-editor.js"></script>
     <script src="admin.js"></script>
     <script src="admin-bookings.js"></script>

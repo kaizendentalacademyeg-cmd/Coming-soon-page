@@ -378,7 +378,7 @@ if (enrollmentForm) {
                 console.log('✅ Make.com webhook: Request sent successfully (Status:', res.status + ')');
                 console.log('📡 Make.com response status:', res.status, res.statusText);
                 
-                return { success: true, source: 'Make.com', status: res.status };
+                return { success: res.ok, source: 'Make.com', status: res.status };
             }).catch(err => {
                 return { success: false, source: 'Make.com', error: err.message || err.toString() };
             });
@@ -394,16 +394,16 @@ if (enrollmentForm) {
             });
 
             // Wait for both to complete (they run in parallel)
-            const [makeResult, appsScriptResult] = await Promise.allSettled([
+            const [makeResult] = await Promise.allSettled([
                 makePromise,
                 appsScriptPromise
             ]);
 
             // Check results
             const makeSuccess = makeResult.status === 'fulfilled' && makeResult.value?.success;
-            const appsScriptSuccess = appsScriptResult.status === 'fulfilled' && appsScriptResult.value?.success;
 
-            if (makeSuccess || appsScriptSuccess) {
+            // The Apps Script answer is unreadable (no-cors), so only Make can confirm the details arrived.
+            if (makeSuccess) {
                 
                 // Show success message
                 showFormMessage(
@@ -428,13 +428,13 @@ if (enrollmentForm) {
                 // Scroll to top to see the message
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
-                throw new Error('Both submission endpoints failed');
+                throw new Error('Enrollment was not confirmed');
             }
 
         } catch (err) {
             // Show elegant error message
             showFormMessage(
-                'There was an error submitting your enrollment. Please try again or contact us directly.',
+                'Your enrollment was not sent. If you already paid, please send us your details and the screenshot on WhatsApp.',
                 'error'
             );
         } finally {

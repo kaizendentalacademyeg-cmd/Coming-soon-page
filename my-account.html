@@ -247,9 +247,9 @@
             <div id="instapayLayout">
                 <div class="sp-instapay-info">
                     <h4>Pay via InstaPay</h4>
-                    <p style="color:var(--sp-text-dim);font-size:0.85rem;margin-bottom:0.75rem">Transfer the amount to the following InstaPay account:</p>
-                    <div class="sp-instapay-number" id="instapayNumber">—</div>
-                    <button class="sp-copy-btn" id="copyInstapay">📋 Copy Number</button>
+                    <p style="color:var(--sp-text-dim);font-size:0.85rem;margin-bottom:0.75rem">Open this link to transfer the amount with InstaPay:</p>
+                    <a class="sp-instapay-number" id="instapayNumber" target="_blank" rel="noopener noreferrer" style="display:block;overflow-wrap:anywhere"></a>
+                    <button class="sp-copy-btn" id="copyInstapay">📋 Copy Link</button>
                 </div>
                 <p style="font-size:0.85rem;color:var(--sp-text-dim);margin-bottom:0.75rem">After payment, upload a screenshot of the transfer:</p>
                 <div class="sp-upload-area" id="uploadArea">
@@ -285,6 +285,7 @@
     </div>
 
     <script src="supabase-auth.js"></script>
+    <script src="payment-settings.js"></script>
     <script src="my-account.js"></script>
 
 </body>
