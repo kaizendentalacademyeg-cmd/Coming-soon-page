@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-no-arabic="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Seat | Kaizen Dental Academy</title>
+    <meta name="description" content="Choose your Kaizen course, see the fees and reserve your seat.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#231f20">
+    <meta property="og:title" content="Book Your Seat | Kaizen Dental Academy">
+    <meta property="og:description" content="Choose your Kaizen course, see the fees and reserve your seat.">
+    <meta property="og:image" content="https://kaizendental.academy/og-image.jpg">
+    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="course-styles.css?v=16">
+    <link rel="stylesheet" href="book.css?v=1">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <script src="maintenance-check.js"></script>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://connect.facebook.net">
+    <!-- Google tag (gtag.js) -->
+    <script>window.addEventListener('load',function(){setTimeout(function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-W9NX8Y7FYM';document.head.appendChild(g);if(window.__kzFb)window.__kzFb();},1500);});</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-W9NX8Y7FYM');
+    </script>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;f.__kzFb=function(){s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1986369785542088');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1986369785542088&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html"><img src="logo.webp" alt="Kaizen Dental Academy"></a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#hero">Home</a>
+                <a href="index.html#faculty">Faculty</a>
+                <a href="index.html#courses">Courses</a>
+                <a href="blog.html">Blog</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="nav-right">
+                <a href="my-account.html" class="nav-account-btn" id="navAccountBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="navAccountText">Sign In</span>
+                </a>
+                <button id="navSignOutBtn" class="nav-signout-btn" style="display:none" onclick="KaizenAuth.signOut()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="booking">
+        <div class="container">
+            <header class="booking-header">
+                <h1>Book your <span>seat</span></h1>
+                <p>Choose your course, see the fees, and send us your details. We confirm your booking on WhatsApp.</p>
+            </header>
+
+            <noscript><p class="booking-noscript">This form needs JavaScript. You can book with us on <a href="https://wa.me/201044490400">WhatsApp</a> instead.</p></noscript>
+
+            <form class="booking-form" id="bookingForm" novalidate>
+                <div class="booking-choices">
+                    <fieldset class="booking-step" data-field="courseId">
+                        <legend>Course</legend>
+                        <div class="course-options" id="courseOptions"></div>
+                        <p class="field-error" role="alert" hidden></p>
+                    </fieldset>
+                    <fieldset class="booking-step" data-field="moduleId" id="moduleStep" hidden>
+                        <legend>Module</legend>
+                        <div class="choice-options" id="moduleOptions"></div>
+                        <p class="field-error" role="alert" hidden></p>
+                    </fieldset>
+                    <fieldset class="booking-step" data-field="batchId" id="batchStep" hidden>
+                        <legend>Date</legend>
+                        <div class="choice-options" id="batchOptions"></div>
+                        <p class="field-error" role="alert" hidden></p>
+                    </fieldset>
+                    <fieldset class="booking-step" data-field="residency">
+                        <legend>You are</legend>
+                        <div class="choice-options">
+                            <label class="choice"><input type="radio" name="residency" value="egyptian"><span class="choice-title">Egyptian</span><span class="choice-note">Fees in EGP</span></label>
+                            <label class="choice"><input type="radio" name="residency" value="nonEgyptian"><span class="choice-title">Non-Egyptian</span><span class="choice-note">Fees in USD</span></label>
+                        </div>
+                        <p class="field-error" role="alert" hidden></p>
+                    </fieldset>
+                </div>
+
+                <aside class="booking-summary" aria-live="polite">
+                    <p class="summary-empty" id="summaryEmpty">Choose a course and your nationality to see the fees.</p>
+                    <div id="summaryFees" hidden>
+                        <h2 id="summaryCourse"></h2>
+                        <p class="summary-detail" id="summaryDetail"></p>
+                        <div class="summary-price">
+                            <p class="summary-offer" id="summaryOffer">1st Mile offer</p>
+                            <p class="summary-amount" id="summaryAmount"></p>
+                            <p class="summary-regular" id="summaryRegular">Regular fees <s id="summaryRegularAmount"></s></p>
+                        </div>
+                        <dl class="summary-split">
+                            <div><dt>Reserve your seat (50%)</dt><dd id="summaryDownPayment"></dd></div>
+                            <div><dt>Remaining</dt><dd id="summaryRemaining"></dd></div>
+                        </dl>
+                    </div>
+                    <details class="summary-policy">
+                        <summary>Cancellation policy</summary>
+                        <ul>
+                            <li><span>4 weeks before</span><span>Full refund</span></li>
+                            <li><span>3 weeks before</span><span>50% refund</span></li>
+                            <li><span>2 weeks before</span><span>30% refund</span></li>
+                            <li><span>Within the last 2 weeks</span><span>No refund</span></li>
+                        </ul>
+                    </details>
+                </aside>
+
+                <div class="booking-details">
+                    <fieldset class="booking-step">
+                        <legend>Your details</legend>
+                        <div class="text-field" data-field="fullName">
+                            <label for="fullName">Full name</label>
+                            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="120">
+                            <p class="field-error" role="alert" hidden></p>
+                        </div>
+                        <div class="text-field" data-field="whatsapp">
+                            <label for="whatsapp">WhatsApp number</label>
+                            <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" aria-describedby="whatsappHint">
+                            <p class="field-hint" id="whatsappHint">Outside Egypt, start with your country code.</p>
+                            <p class="field-error" role="alert" hidden></p>
+                        </div>
+                        <div class="text-field" data-field="email">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
+                            <p class="field-error" role="alert" hidden></p>
+                        </div>
+                        <div class="booking-trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+                    </fieldset>
+
+                    <fieldset class="booking-step" data-field="screenshot">
+                        <legend>Transfer screenshot <small>optional</small></legend>
+                        <p class="payment-note" id="paymentNote">Not paid yet? Send your booking now and we will share the payment details on WhatsApp.</p>
+                        <a class="instapay-link" id="instapayLink" target="_blank" rel="noopener noreferrer" hidden>Pay with InstaPay</a>
+                        <label class="screenshot-picker">
+                            <input type="file" id="screenshotInput" accept="image/jpeg,image/png,image/webp">
+                            <img id="screenshotPreview" alt="" hidden>
+                            <span id="screenshotLabel">Add the screenshot</span>
+                        </label>
+                        <button type="button" class="screenshot-remove" id="screenshotRemove" hidden>Remove screenshot</button>
+                        <p class="field-error" role="alert" hidden></p>
+                    </fieldset>
+
+                    <p class="form-error" id="formError" role="alert" hidden></p>
+                    <button type="submit" class="cta-btn primary booking-submit" id="submitButton">Send my booking</button>
+                    <p class="booking-help">Questions? <a href="https://wa.me/201044490400" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
+                </div>
+            </form>
+
+            <section class="booking-done" id="bookingDone" tabindex="-1" hidden>
+                <h2>We have your booking</h2>
+                <p id="doneSummary"></p>
+                <p id="doneScreenshot"></p>
+                <a class="cta-btn primary" id="doneWhatsapp" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="logo.webp" alt="Kaizen Dental Academy">
+                    <p data-en="1% better every single day" data-ar="أفضل بنسبة 1٪ كل يوم">1% better every single day</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#faculty" data-en="Faculty" data-ar="الهيئة التدريسية">Faculty</a></li>
+                        <li><a href="index.html#courses" data-en="Courses" data-ar="الدورات">Courses</a></li>
+                        <li><a href="index.html#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-location">
+                    <h4 data-en="Location" data-ar="الموقع">Location</h4>
+                    <a href="https://maps.app.goo.gl/EdRaynNXKzFhwner7" target="_blank" rel="noopener noreferrer" class="location-link">
+                        <div class="location-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="3" stroke="currentColor" stroke-width="2"/></svg></div>
+                        <span class="location-text" data-en="4th Al Selhdar, St, Heliopolis, Cairo" data-ar="شارع السلحدار الرابع، مصر الجديدة، القاهرة">4th Al Selhdar, St, Heliopolis, Cairo</span>
+                    </a>
+                </div>
+                <div class="footer-social">
+                    <h4 data-en="Follow Us" data-ar="تابعنا">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/KaizenDentalAcademyEg" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 2H15C13.67 2 12.4 2.53 11.46 3.46C10.53 4.4 10 5.67 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73 14.11 6.48 14.29 6.29C14.48 6.11 14.73 6 15 6H18V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a href="https://www.instagram.com/kaizendentalacademyeg" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+                        <a href="https://www.youtube.com/@KaizenDentalAcademyEG" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21.59 7.2C21.56 6.99 21.48 6.8 21.36 6.62C21.25 6.44 21.1 6.29 20.93 6.18C20.76 6.06 20.57 5.99 20.37 5.95C19.46 5.79 12 5.79 12 5.79C12 5.79 4.54 5.79 3.63 5.95C3.43 5.99 3.24 6.06 3.07 6.18C2.9 6.29 2.75 6.44 2.64 6.62C2.53 6.8 2.45 6.99 2.41 7.2C2.15 8.11 2 9.05 2 10C2 10.95 2.15 11.89 2.41 12.8C2.45 13.01 2.53 13.2 2.64 13.38C2.75 13.56 2.9 13.71 3.07 13.82C3.24 13.94 3.43 14.01 3.63 14.05C4.54 14.21 12 14.21 12 14.21C12 14.21 19.46 14.21 20.37 14.05C20.57 14.01 20.76 13.94 20.93 13.82C21.1 13.71 21.25 13.56 21.36 13.38C21.48 13.2 21.56 13.01 21.59 12.8C21.85 11.89 22 10.95 22 10C22 9.05 21.85 8.11 21.59 7.2Z" fill="currentColor"/><path d="M9.75 14.02L15.5 10.52L9.75 7.02V14.02Z" fill="#231f20"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kaizen Dental Academy. <span data-en="All rights reserved." data-ar="كل الحقوق محفوظة.">All rights reserved.</span></p>
+                <p class="developer-credit"><span data-en="Developed By :" data-ar="تم التطوير بواسطة :">Developed By :</span> <a href="https://www.promptmarketingagency.com" target="_blank" rel="noopener noreferrer">Prompt Marketing Agency</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="supabase-auth.js"></script>
+    <script src="course-script.js?v=16" defer></script>
+    <script type="module" src="book-page.mjs"></script>
+</body>
+</html>
