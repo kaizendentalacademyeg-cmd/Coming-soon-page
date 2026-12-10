@@ -1,0 +1,19 @@
+.bookings-page { max-width: 688px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+.bookings-page section { padding: 0; }
+.bookings-logo img { display: block; width: 88px; height: auto; margin-bottom: 2.5rem; }
+.bookings-page h1 { margin-bottom: 1rem; font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800; line-height: 1.15; }
+.bookings-intro { margin-bottom: 1.75rem; line-height: 1.65; color: rgba(255, 255, 255, 0.75); }
+.bookings-toolbar, .booking-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.bookings-toolbar { margin-bottom: 1.5rem; }
+
+.booking-action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.6rem 1.2rem; font: 600 0.95rem var(--font-primary); color: #e7af20;
+    text-decoration: none; background: none; border: 1px solid rgba(231, 175, 32, 0.6); border-radius: 12px; cursor: pointer; }
+.booking-action:hover { background: rgba(231, 175, 32, 0.1); }
+.google-button { width: 100%; min-height: 54px; margin-top: 1rem; }
+
+.booking-list { list-style: none; }
+.booking-item { padding: 1.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.booking-item h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.booking-course { margin: 0.35rem 0; font-weight: 500; }
+.booking-note { font-size: 0.95rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); overflow-wrap: anywhere; }
+.booking-actions { margin-top: 1rem; }

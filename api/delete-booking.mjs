@@ -1,5 +1,5 @@
 import { deleteBooking } from './_booking-storage.mjs';
-import { canViewBookings } from './_staff-access.mjs';
+import { resolveBookingAccess } from './_staff-access.mjs';
 
 const BOOKING_ID_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -7,7 +7,8 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
     try {
-        if (!(await canViewBookings(req.headers.authorization))) {
+        const access = await resolveBookingAccess(req.headers.authorization);
+        if (!access?.canDelete) {
             return res.status(403).json({ error: 'Staff access required' });
         }
         const bookingId = req.body?.id;

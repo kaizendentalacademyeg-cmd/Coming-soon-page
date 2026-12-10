@@ -48,7 +48,8 @@ export async function createScreenshotUploadUrl(bookingId) {
     return `${process.env.SUPABASE_URL}/storage/v1${url}`;
 }
 
-export async function listBookings() {
+// Pass null to list every course.
+export async function listBookings(courseIds) {
     const files = await requestSupabase(`/storage/v1/object/list/${BUCKET}`, {
         method: 'POST',
         body: {
@@ -57,9 +58,10 @@ export async function listBookings() {
             sortBy: { column: 'created_at', order: 'desc' }
         }
     });
-    const bookings = await Promise.all(
+    const allBookings = await Promise.all(
         files.map((file) => requestSupabase(`/storage/v1/object/${BUCKET}/${DETAILS_FOLDER}/${file.name}`))
     );
+    const bookings = courseIds ? allBookings.filter((booking) => courseIds.includes(booking.course_id)) : allBookings;
     const screenshotUrls = await signScreenshotUrls(bookings);
     return bookings.map((booking) => ({
         ...booking,
