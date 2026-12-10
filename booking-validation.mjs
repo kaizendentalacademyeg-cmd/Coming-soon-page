@@ -36,7 +36,7 @@ function validateSelection(input, errors) {
     return { course, module, batch, quote };
 }
 
-function validateContact(input, errors) {
+export function validateContact(input, errors) {
     const fullName = readText(input.fullName);
     const email = readText(input.email).toLowerCase();
     const whatsapp = normalizeWhatsappNumber(input.whatsapp);

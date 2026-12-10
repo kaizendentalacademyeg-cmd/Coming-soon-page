@@ -1,5 +1,6 @@
 import { BOOKABLE_COURSES, findCourse, findModule, listOpenBatches, quoteFees } from './booking-catalog.mjs';
 import { validateBooking } from './booking-validation.mjs';
+import { createFormErrors } from './book-form-errors.mjs';
 import { renderFeeSummary } from './book-fee-summary.mjs';
 import { loadInstapayLink, renderInstapay } from './book-instapay.mjs';
 import { getScreenshot, setUpScreenshotField } from './book-screenshot-field.mjs';
@@ -11,6 +12,7 @@ const INPUT_NAMES = ['courseId', 'moduleId', 'batchId', 'residency', 'fullName',
 const byId = (id) => document.getElementById(id);
 const form = byId('bookingForm');
 const submitButton = byId('submitButton');
+const { showFieldError, showErrors } = createFormErrors(form);
 
 function createTextSpan(className, text) {
     const span = document.createElement('span');
@@ -62,23 +64,6 @@ function renderSelection() {
     const batch = course?.batches.find((courseBatch) => courseBatch.id === batchId);
     renderFeeSummary({ course, module, batch, quote: module && quoteFees(module, residency) });
     renderInstapay(residency);
-}
-
-function showFieldError(fieldName, message) {
-    const field = form.querySelector(`[data-field="${fieldName}"]`);
-    const errorText = field.querySelector('.field-error');
-    errorText.textContent = message;
-    errorText.hidden = !message;
-    field.classList.toggle('has-error', Boolean(message));
-}
-
-function showErrors(errors) {
-    form.querySelectorAll('[data-field]').forEach(({ dataset }) => {
-        if (dataset.field !== 'screenshot') showFieldError(dataset.field, errors[dataset.field] ?? '');
-    });
-    const firstInvalidField = form.querySelector('[data-field].has-error:not([data-field="screenshot"])');
-    firstInvalidField?.querySelector('input')?.focus({ preventScroll: true });
-    firstInvalidField?.scrollIntoView({ block: 'center' });
 }
 
 function showFormError(message) {
@@ -156,8 +141,6 @@ async function submitBooking(event) {
 
 function handleChange({ target }) {
     if (target.name === 'courseId') renderCourseSteps(findCourse(target.value));
-    const field = target.closest('[data-field]');
-    if (field && field.dataset.field !== 'screenshot') showFieldError(field.dataset.field, '');
     renderSelection();
 }
 

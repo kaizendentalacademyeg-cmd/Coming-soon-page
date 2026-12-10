@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/book",
+      "has": [{ "type": "query", "key": "c", "value": "(veneers|ctrlp|biobasing|ksc)" }],
+      "destination": "/interest",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/test/:path*", "destination": "/404" },
     { "source": "/scripts/:path*", "destination": "/404" },

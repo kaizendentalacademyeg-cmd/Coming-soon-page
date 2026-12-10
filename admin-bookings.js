@@ -47,14 +47,19 @@
         }
     }
 
-    function createBookingRow(booking) {
+    function describeFees(booking) {
+        if (booking.is_interest) return ['Interest'];
         const formatFee = (amount) => `${amount.toLocaleString('en-US')} ${booking.currency}`;
+        return [formatFee(booking.price), `Down payment ${formatFee(booking.down_payment)}`];
+    }
+
+    function createBookingRow(booking) {
         const row = document.createElement('tr');
         row.append(
             createCell(booking.full_name, booking.email),
             createCell(createLink(`https://wa.me/${booking.whatsapp}`, `+${booking.whatsapp}`)),
             createCell(booking.course_title, booking.module_title, booking.batch_label),
-            createCell(formatFee(booking.price), `Down payment ${formatFee(booking.down_payment)}`),
+            createCell(...describeFees(booking)),
             createCell(booking.screenshot_url ? createLink(booking.screenshot_url, 'Open') : 'None'),
             createCell(new Date(booking.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })),
             createCell(createDeleteButton(booking))

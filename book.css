@@ -55,6 +55,7 @@
 .booking-summary { padding: 2rem; background: #2d2829; border: 1px solid rgba(198, 112, 17, 0.4); border-radius: 18px; }
 .summary-empty { color: rgba(255, 255, 255, 0.75); line-height: 1.65; }
 .booking-summary h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.interest-subtitle { margin-top: 0.4rem; line-height: 1.5; text-wrap: balance; }
 .summary-detail { margin-top: 0.4rem; text-wrap: balance; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7); }
 .summary-price { margin: 1.5rem 0; }
 .summary-offer { font-weight: 700; color: #e7af20; }
