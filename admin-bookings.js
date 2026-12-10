@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const COLUMN_COUNT = 6;
+    const COLUMN_COUNT = 7;
     const tableBody = document.getElementById('bookingsTableBody');
 
     function createCell(...lines) {
@@ -29,6 +29,24 @@
         tableBody.replaceChildren(row);
     }
 
+    function createDeleteButton(booking) {
+        const button = document.createElement('button');
+        Object.assign(button, { type: 'button', className: 'btn btn-secondary btn-sm', textContent: 'Delete' });
+        button.addEventListener('click', () => confirmAndDelete(booking));
+        return button;
+    }
+
+    async function confirmAndDelete(booking) {
+        if (!window.confirm(`Delete the booking of ${booking.full_name} and its screenshot? This cannot be undone.`)) return;
+        try {
+            await requestAsStaff('/api/delete-booking', { method: 'POST', body: JSON.stringify({ id: booking.id }) });
+            await loadBookings();
+        } catch (error) {
+            console.error(error);
+            window.alert('The booking was not deleted. Please try again.');
+        }
+    }
+
     function createBookingRow(booking) {
         const formatFee = (amount) => `${amount.toLocaleString('en-US')} ${booking.currency}`;
         const row = document.createElement('tr');
@@ -38,24 +56,26 @@
             createCell(booking.course_title, booking.module_title, booking.batch_label),
             createCell(formatFee(booking.price), `Down payment ${formatFee(booking.down_payment)}`),
             createCell(booking.screenshot_url ? createLink(booking.screenshot_url, 'Open') : 'None'),
-            createCell(new Date(booking.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))
+            createCell(new Date(booking.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })),
+            createCell(createDeleteButton(booking))
         );
         return row;
     }
 
-    async function fetchBookings() {
+    async function requestAsStaff(path, options = {}) {
         const session = await KaizenAuth.getSession();
-        const response = await fetch('/api/list-bookings', {
-            headers: { Authorization: `Bearer ${session?.access_token ?? ''}` }
+        const response = await fetch(path, {
+            ...options,
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token ?? ''}` }
         });
-        if (!response.ok) throw new Error(`Bookings failed to load: ${response.status}`);
-        return (await response.json()).bookings;
+        if (!response.ok) throw new Error(`${path} failed: ${response.status}`);
+        return response.json();
     }
 
     async function loadBookings() {
         showTableMessage('Loading...');
         try {
-            const bookings = await fetchBookings();
+            const { bookings } = await requestAsStaff('/api/list-bookings');
             if (bookings.length === 0) showTableMessage('No bookings yet');
             else tableBody.replaceChildren(...bookings.map(createBookingRow));
         } catch (error) {

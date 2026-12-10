@@ -1,32 +1,64 @@
+import { randomUUID } from 'node:crypto';
 import { requestSupabase } from './_supabase-request.mjs';
 
-const SCREENSHOT_BUCKET = 'transfer-screenshots';
+// Private bucket: visitors cannot list or open anything in it, only the server key can.
+const BUCKET = 'course-bookings';
+const DETAILS_FOLDER = 'details';
 const SCREENSHOT_LINK_SECONDS = 60 * 60;
-const MAX_LISTED_BOOKINGS = 500;
+const MAX_LISTED_BOOKINGS = 300;
 
-const screenshotPath = (bookingId) => `${bookingId}.jpg`;
+const detailsPath = (bookingId) => `${DETAILS_FOLDER}/${bookingId}.json`;
+const screenshotPath = (bookingId) => `screenshots/${bookingId}.jpg`;
 
-export async function insertBooking(booking) {
-    const [savedBooking] = await requestSupabase('/rest/v1/course_bookings', {
+function createBucket() {
+    return requestSupabase('/storage/v1/bucket', {
         method: 'POST',
-        body: booking,
-        headers: { Prefer: 'return=representation' }
+        body: {
+            id: BUCKET,
+            name: BUCKET,
+            public: false,
+            file_size_limit: 5 * 1024 * 1024,
+            allowed_mime_types: ['application/json', 'image/jpeg']
+        }
     });
-    return savedBooking;
+}
+
+function uploadDetails(booking) {
+    return requestSupabase(`/storage/v1/object/${BUCKET}/${detailsPath(booking.id)}`, { method: 'POST', body: booking });
+}
+
+export async function saveBooking(details) {
+    const booking = { id: randomUUID(), created_at: new Date().toISOString(), ...details };
+    try {
+        await uploadDetails(booking);
+    } catch (error) {
+        if (!error.message.includes('Bucket not found')) throw error;
+        await createBucket();
+        await uploadDetails(booking);
+    }
+    return booking;
 }
 
 // The link accepts one upload to this booking's own path and cannot read anything back.
 export async function createScreenshotUploadUrl(bookingId) {
-    const { url } = await requestSupabase(
-        `/storage/v1/object/upload/sign/${SCREENSHOT_BUCKET}/${screenshotPath(bookingId)}`,
-        { method: 'POST', body: {} }
-    );
+    const { url } = await requestSupabase(`/storage/v1/object/upload/sign/${BUCKET}/${screenshotPath(bookingId)}`, {
+        method: 'POST',
+        body: {}
+    });
     return `${process.env.SUPABASE_URL}/storage/v1${url}`;
 }
 
 export async function listBookings() {
-    const bookings = await requestSupabase(
-        `/rest/v1/course_bookings?select=*&order=created_at.desc&limit=${MAX_LISTED_BOOKINGS}`
+    const files = await requestSupabase(`/storage/v1/object/list/${BUCKET}`, {
+        method: 'POST',
+        body: {
+            prefix: DETAILS_FOLDER,
+            limit: MAX_LISTED_BOOKINGS,
+            sortBy: { column: 'created_at', order: 'desc' }
+        }
+    });
+    const bookings = await Promise.all(
+        files.map((file) => requestSupabase(`/storage/v1/object/${BUCKET}/${DETAILS_FOLDER}/${file.name}`))
     );
     const screenshotUrls = await signScreenshotUrls(bookings);
     return bookings.map((booking) => ({
@@ -37,7 +69,7 @@ export async function listBookings() {
 
 async function signScreenshotUrls(bookings) {
     if (bookings.length === 0) return new Map();
-    const signedItems = await requestSupabase(`/storage/v1/object/sign/${SCREENSHOT_BUCKET}`, {
+    const signedItems = await requestSupabase(`/storage/v1/object/sign/${BUCKET}`, {
         method: 'POST',
         body: { expiresIn: SCREENSHOT_LINK_SECONDS, paths: bookings.map((booking) => screenshotPath(booking.id)) }
     });
@@ -47,4 +79,11 @@ async function signScreenshotUrls(bookings) {
             .filter((item) => item.signedURL)
             .map((item) => [item.path, `${process.env.SUPABASE_URL}/storage/v1${item.signedURL}`])
     );
+}
+
+export function deleteBooking(bookingId) {
+    return requestSupabase(`/storage/v1/object/${BUCKET}`, {
+        method: 'DELETE',
+        body: { prefixes: [detailsPath(bookingId), screenshotPath(bookingId)] }
+    });
 }

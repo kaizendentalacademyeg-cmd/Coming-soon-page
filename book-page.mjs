@@ -33,7 +33,7 @@ function createCourseChoice(course) {
     const label = createChoice('courseId', course.id, course.title, `${course.doctor}, ${course.duration}`);
     label.classList.add('course-choice');
     const photo = document.createElement('img');
-    Object.assign(photo, { src: course.photo, alt: '', width: 72, height: 72 });
+    Object.assign(photo, { src: course.photo, alt: '', width: 520, height: 330 });
     label.querySelector('input').after(photo);
     return label;
 }

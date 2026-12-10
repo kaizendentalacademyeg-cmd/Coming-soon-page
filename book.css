@@ -25,9 +25,8 @@
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .choice-title { font-weight: 700; line-height: 1.35; text-wrap: balance; }
 .choice-note { font-size: 0.9rem; color: rgba(255, 255, 255, 0.68); }
-.course-choice { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 1.1rem; align-content: center; padding: 0.9rem 1.25rem 0.9rem 0.9rem; }
-.course-choice img { grid-row: 1 / span 2; width: 72px; height: 72px; object-fit: cover; background: #3a3233; border-radius: 10px; }
-.course-choice .choice-title { align-self: end; }
+.course-choice { min-height: 116px; padding-right: 190px; overflow: hidden; }
+.course-choice img { position: absolute; right: 8px; bottom: 0; width: auto; height: 108px; pointer-events: none; }
 
 .text-field { margin-bottom: 1.25rem; }
 .text-field label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 600; }
@@ -83,6 +82,8 @@
 }
 
 @media (max-width: 480px) {
+    .course-choice { padding-right: 118px; }
+    .course-choice img { right: -31px; -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 38%); mask-image: linear-gradient(90deg, transparent 12%, #000 38%); }
     .choice-options { grid-template-columns: 1fr; }
     [data-field="residency"] .choice-options { grid-template-columns: 1fr 1fr; }
     [data-field="residency"] .choice { padding-inline: 1rem; }

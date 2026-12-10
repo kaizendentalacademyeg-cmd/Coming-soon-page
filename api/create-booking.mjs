@@ -1,7 +1,7 @@
 import { validateBooking } from '../booking-validation.mjs';
-import { createScreenshotUploadUrl, insertBooking } from './_booking-storage.mjs';
+import { createScreenshotUploadUrl, saveBooking } from './_booking-storage.mjs';
 
-function toBookingRow({ course, module, batch, quote, contact }, residency) {
+function toBookingDetails({ course, module, batch, quote, contact }, residency) {
     return {
         course_id: course.id,
         course_title: course.title,
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
     if (!booking.isValid) return res.status(422).json({ errors: booking.errors });
 
     try {
-        const { id } = await insertBooking(toBookingRow(booking, input.residency));
+        const { id } = await saveBooking(toBookingDetails(booking, input.residency));
         const uploadUrl = input.hasScreenshot === true ? await tryCreateUploadUrl(id) : null;
         return res.status(201).json({ id, uploadUrl });
     } catch (error) {

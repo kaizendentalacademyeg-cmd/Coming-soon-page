@@ -33,7 +33,7 @@ export const BOOKABLE_COURSES = [
         title: 'One to One with Dr. Moheb Nady',
         doctor: 'Dr. Moheb Nady',
         photo: 'assets/images/book/moheb.webp',
-        duration: '2 or 3 days',
+        duration: '2\u00a0or\u00a03\u00a0days',
         batches: [],
         modules: [
             {
