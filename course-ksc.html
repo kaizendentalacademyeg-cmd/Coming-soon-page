@@ -114,6 +114,7 @@
             .pricing-amount { font-size: 2.25rem; }
             .ksc-lecturers-grid { grid-template-columns: 1fr; max-width: 320px; margin-left: auto; margin-right: auto; gap: 3rem; }
         }
+        .pricing-closed { max-width: 620px; margin: 0 auto 2.5rem; text-align: center; font-size: 1.05rem; line-height: 1.65; text-wrap: balance; }
         /* InstaPay Enrollment Form */
         .instapay-form-wrapper { max-width: 640px; margin: 0 auto; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 2.5rem; }
         .instapay-tier-display { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(199,113,17,0.12), rgba(199,113,17,0.04)); border: 1px solid rgba(199,113,17,0.3); border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
@@ -202,7 +203,7 @@
                 </div>
                 <div class="ksc-start-badge" id="kscStartBadge" data-en="🔴 Starts June 6, 2026" data-ar="🔴 يبدأ 6 يونيو 2026">🔴 Starts June 6, 2026</div>
                 <div class="course-hero-actions">
-                    <a href="#pricing" class="cta-btn primary" data-en="Join Now" data-ar="انضم الآن"><span>Join Now</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="/interest?c=ksc" class="cta-btn primary"><span>I'm Interested</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     <a href="#curriculum" class="cta-btn secondary" data-en="View Curriculum" data-ar="عرض المنهج"><span>View Curriculum</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4V16M10 16L4 10M10 16L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
             </div>
@@ -416,6 +417,7 @@
     <section class="course-overview" id="pricing">
         <div class="container">
             <h2 class="section-title"><span class="title-line" data-en="Registration" data-ar="التسجيل">Registration</span><span class="title-highlight" data-en=" & Pricing" data-ar=" والأسعار"> & Pricing</span></h2>
+            <p class="pricing-closed">Booking for this round is closed. Leave your details and we will contact you when booking opens again.</p>
             <div class="pricing-grid">
 
                 <!-- Early Bird -->
@@ -426,7 +428,7 @@
                     <div class="pricing-amount" id="earlyBirdPrice">5,000 <span class="pricing-currency">EGP</span></div>
                     <div class="pricing-deadline" id="earlyBirdDeadline">⏰ Before April 30, 2026</div>
                     <div class="pricing-condition">Register before the deadline and save 1,000 EGP. Same full access — just rewarded for planning ahead.</div>
-                    <a href="my-account.html" class="pricing-btn pricing-action-btn" data-tier="early_bird"><span>Register Now</span> <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="/interest?c=ksc" class="pricing-btn pricing-action-btn" data-tier="early_bird"><span>I'm Interested</span> <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
 
                 <!-- Late Owl -->
@@ -437,7 +439,7 @@
                     <div class="pricing-amount" id="lateOwlPrice">6,000 <span class="pricing-currency">EGP</span></div>
                     <div class="pricing-deadline" id="lateOwlDeadline">📅 After April 30, 2026</div>
                     <div class="pricing-condition">Register after the early bird deadline. Full access to all 12 sessions, recordings, and community.</div>
-                    <a href="my-account.html" class="pricing-btn pricing-action-btn" data-tier="late_owl"><span>Register Now</span> <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="/interest?c=ksc" class="pricing-btn pricing-action-btn" data-tier="late_owl"><span>I'm Interested</span> <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
 
                 <!-- Fresh Graduate -->
@@ -448,7 +450,7 @@
                     <div class="pricing-amount" id="gradPrice">3,000 <span class="pricing-currency">EGP</span></div>
                     <div class="pricing-deadline" id="gradDeadline" style="background:rgba(34,197,94,0.1);color:#86efac">🌱 Class of 2024 & 2025</div>
                     <div class="pricing-condition">Our commitment to supporting young dentists from day one. Exclusive discount for recent graduates — verify your graduation year during registration.</div>
-                    <a href="https://wa.me/+201044490400?text=Hi%20Kaizen%20Team%2C%20I%27m%20a%20fresh%20graduate%20and%20I%27d%20like%20to%20register%20for%20KSC%20with%20the%20student%20discount.%20I%20can%20provide%20my%20graduation%20certificate%20for%20verification." target="_blank" class="pricing-btn pricing-action-btn"><span>Chat to Register</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.29-1.239l-.307-.184-2.866.852.852-2.866-.184-.307A8 8 0 1112 20z"/></svg></a>
+                    <a href="/interest?c=ksc" class="pricing-btn pricing-action-btn" data-tier="fresh_graduate"><span>I'm Interested</span> <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
 
             </div>
@@ -669,6 +671,9 @@
         const SUPABASE_URL = 'https://cwkohmqprgcfyzcjcqsn.supabase.co';
         const ANON_KEY = typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3a29obXFwcmdjZnl6Y2pjcXNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzODM5NzEsImV4cCI6MjA5MDk1OTk3MX0.zpiIrHKCEjPy8baKUzY-kh9ALMrqeETcXzdC3lVIIcY';
 
+        // While false, the buttons keep their links to the interest page and no payment is offered.
+        const IS_BOOKING_OPEN = false;
+
         let settings = {};
         let courseData = null;
 
@@ -718,14 +723,14 @@
             }
         } catch(e) { console.error("Data fetch error:", e); }
 
-        // ─── ALWAYS wire payment buttons (even if course data failed to load) ───
+        // ─── Wire payment buttons even if course data failed to load ───
         const { paymentMethod, instapayLink } = resolvePaymentSettings(settings);
         const isInstaPay = paymentMethod === 'instapay';
 
         // tiers will be populated below once courseData loads; referenced in click handlers
         const tiers = {};
 
-        if (isInstaPay) {
+        if (IS_BOOKING_OPEN && isInstaPay) {
             const ipSection = document.getElementById('instapay-enrollment');
             if (ipSection) ipSection.style.display = '';
             const ipPayLink = document.getElementById('instapayPayLink');
@@ -752,7 +757,7 @@
                     document.getElementById('instapay-enrollment').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
             });
-        } else {
+        } else if (IS_BOOKING_OPEN) {
             // Paymob flow — call API then redirect to checkout
             document.querySelectorAll('.pricing-action-btn').forEach(btn => {
                 btn.href = '#';
