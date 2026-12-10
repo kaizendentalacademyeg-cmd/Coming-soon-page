@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 // This repository is public, so emails are kept as SHA-256 of the lowercase address.
 const BOOKING_VIEWERS = [
     {
-        // Dr. Moheb Nady
+        // Dr. Moheb Nady, who also follows Dr. Hadida's courses
         emailHash: '22677e8382c00b8b4be061a796d438098ce038b8e508170b4ae947aa96f1ddc3',
-        courseIds: ['resto', 'moheb', 'ctrlp', 'biobasing']
+        courseIds: ['resto', 'moheb', 'hadida', 'veneers', 'ctrlp', 'biobasing']
     }
 ];
 
