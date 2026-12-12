@@ -36,6 +36,16 @@ async function saveSessionBooking(input) {
     return response.json();
 }
 
+// The booking is already saved, so a failed report must not reach the visitor.
+function reportBooking(bookingId) {
+    fetch('/api/notify-session-booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: bookingId }),
+        keepalive: true
+    }).catch(console.error);
+}
+
 async function tryUploadScreenshot(uploadUrl, screenshot) {
     if (!uploadUrl) return false;
     try {
@@ -73,8 +83,9 @@ async function submitSessionBooking(event) {
 
     setSending(true);
     try {
-        const { uploadUrl } = await saveSessionBooking(input);
+        const { id, uploadUrl } = await saveSessionBooking(input);
         const isUploaded = await tryUploadScreenshot(uploadUrl, screenshot);
+        reportBooking(id);
         window.fbq?.('track', 'Lead', { content_name: AI_AGENT_SESSION.title });
         showDone(booking.contact, isUploaded);
     } catch (error) {

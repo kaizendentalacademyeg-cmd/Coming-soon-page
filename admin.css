@@ -1355,3 +1355,11 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
         grid-template-columns: 1fr;
     }
 }
+
+/* Bookings: one button per course */
+.booking-course-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 1.5rem 1.25rem; }
+.booking-course-tabs[hidden] { display: none; }
+.booking-course-tab { padding: 0.5rem 1rem; font: 600 0.85rem inherit; font-family: inherit; color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; cursor: pointer; }
+.booking-course-tab:hover { border-color: rgba(231, 175, 32, 0.5); }
+.booking-course-tab[aria-pressed="true"] { color: #e7af20; background: rgba(198, 112, 17, 0.16); border-color: #e7af20; }

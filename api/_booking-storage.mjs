@@ -83,6 +83,27 @@ async function signScreenshotUrls(bookings) {
     );
 }
 
+export function readBooking(bookingId) {
+    return requestSupabase(`/storage/v1/object/${BUCKET}/${detailsPath(bookingId)}`);
+}
+
+export function updateBooking(booking) {
+    return requestSupabase(`/storage/v1/object/${BUCKET}/${detailsPath(booking.id)}`, {
+        method: 'POST',
+        body: booking,
+        headers: { 'x-upsert': 'true' }
+    });
+}
+
+// Returns null when the booking has no screenshot.
+export async function createScreenshotLink(bookingId, seconds) {
+    const [item] = await requestSupabase(`/storage/v1/object/sign/${BUCKET}`, {
+        method: 'POST',
+        body: { expiresIn: seconds, paths: [screenshotPath(bookingId)] }
+    });
+    return item?.signedURL ? `${process.env.SUPABASE_URL}/storage/v1${item.signedURL}` : null;
+}
+
 export function deleteBooking(bookingId) {
     return requestSupabase(`/storage/v1/object/${BUCKET}`, {
         method: 'DELETE',

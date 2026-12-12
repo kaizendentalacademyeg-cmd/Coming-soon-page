@@ -2,7 +2,12 @@
     'use strict';
 
     const COLUMN_COUNT = 7;
+    const ALL_COURSES = '';
     const tableBody = document.getElementById('bookingsTableBody');
+    const courseTabs = document.getElementById('bookingCourseTabs');
+
+    let allBookings = [];
+    let selectedCourse = ALL_COURSES;
 
     function createCell(...lines) {
         const cell = document.createElement('td');
@@ -67,6 +72,32 @@
         return row;
     }
 
+    // One button per course, in the order its newest booking arrived.
+    function renderCourseTabs() {
+        const counts = new Map();
+        allBookings.forEach(({ course_title: title }) => counts.set(title, (counts.get(title) ?? 0) + 1));
+        if (!counts.has(selectedCourse)) selectedCourse = ALL_COURSES;
+        const tabs = [[ALL_COURSES, 'All courses', allBookings.length], ...[...counts].map(([title, count]) => [title, title, count])];
+        courseTabs.replaceChildren(...tabs.map(([value, label, count]) => {
+            const button = document.createElement('button');
+            Object.assign(button, { type: 'button', className: 'booking-course-tab', textContent: `${label} (${count})` });
+            button.setAttribute('aria-pressed', String(value === selectedCourse));
+            button.addEventListener('click', () => {
+                selectedCourse = value;
+                renderBookings();
+            });
+            return button;
+        }));
+        courseTabs.hidden = allBookings.length === 0;
+    }
+
+    function renderBookings() {
+        renderCourseTabs();
+        const shown = allBookings.filter((booking) => selectedCourse === ALL_COURSES || booking.course_title === selectedCourse);
+        if (shown.length === 0) showTableMessage('No bookings yet');
+        else tableBody.replaceChildren(...shown.map(createBookingRow));
+    }
+
     async function requestAsStaff(path, options = {}) {
         const session = await KaizenAuth.getSession();
         const response = await fetch(path, {
@@ -80,9 +111,8 @@
     async function loadBookings() {
         showTableMessage('Loading...');
         try {
-            const { bookings } = await requestAsStaff('/api/list-bookings');
-            if (bookings.length === 0) showTableMessage('No bookings yet');
-            else tableBody.replaceChildren(...bookings.map(createBookingRow));
+            allBookings = (await requestAsStaff('/api/list-bookings')).bookings;
+            renderBookings();
         } catch (error) {
             console.error(error);
             showTableMessage('Bookings could not be loaded. Sign in again, then press Refresh.');
