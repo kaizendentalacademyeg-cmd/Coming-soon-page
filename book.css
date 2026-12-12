@@ -91,3 +91,10 @@
     [data-field="residency"] .choice-title { white-space: nowrap; }
     .booking-done .cta-btn { width: 100%; justify-content: center; padding-inline: 1.5rem; }
 }
+
+.session-kicker { max-width: 34ch; margin-bottom: 0.9rem; line-height: 1.6; text-wrap: balance; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #e7af20; }
+.session-facts { display: grid; gap: 0.85rem; margin: 1.25rem 0 1.5rem; }
+.session-facts div { display: flex; justify-content: space-between; gap: 1rem; }
+.session-facts dt { color: rgba(255, 255, 255, 0.6); }
+.session-facts dd { font-weight: 600; text-align: right; }
+.session-fee-label { padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.6); }
