@@ -1,7 +1,7 @@
 // Shared by the booking page and the API, so the price a visitor sees is the price that gets saved.
 
-// The price list gives no end date for this offer. Set to false to go back to the regular fees.
-const IS_FIRST_MILE_OFFER_OPEN = true;
+// The 1st Mile offer ended on 17 December 2026. Set to true to bring its fees back.
+const IS_FIRST_MILE_OFFER_OPEN = false;
 
 const DOWN_PAYMENT_SHARE = 0.5;
 
