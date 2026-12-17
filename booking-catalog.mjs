@@ -13,7 +13,7 @@ export const BOOKABLE_COURSES = [
         photo: 'assets/images/book/moheb.webp',
         duration: '3 days',
         batches: [
-            { id: '2026-12-24', label: '24 - 26 December 2026' },
+            { id: '2027-01-14', label: '14 - 16 January 2027' },
             { id: '2027-04-01', label: '1 - 3 April 2027' }
         ],
         modules: [
